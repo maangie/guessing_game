@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: テストとビルド
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: ソースコードを取得
+        uses: actions/checkout@v7.0.1
+
+      - name: 安定版 Rust を用意
+        run: rustup toolchain install stable --profile minimal
+
+      - name: テスト
+        run: cargo +stable test --locked
+
+      - name: ビルド
+        run: cargo +stable build --locked
